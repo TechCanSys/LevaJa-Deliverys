@@ -11,7 +11,8 @@ import {
   Info,
   Map as MapIcon,
   Navigation,
-  CheckCircle2
+  CheckCircle2,
+  ChevronRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -355,7 +356,7 @@ export default function NewOrder() {
             </motion.div>
           )}
 
-          {step === 2 && (
+          {step >= 2 && (
              <motion.div 
              initial={{ opacity: 0, x: 20 }}
              animate={{ opacity: 1, x: 0 }}

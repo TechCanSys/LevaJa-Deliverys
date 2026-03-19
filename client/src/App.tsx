@@ -8,6 +8,10 @@ import Home from "@/pages/Home";
 import AuthPage from "@/pages/Auth";
 import Dashboard from "@/pages/Dashboard";
 import NewOrder from "@/pages/NewOrder";
+import Settings from "@/pages/Settings";
+
+import OrderDetails from "@/pages/OrderDetails";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 function Router() {
   return (
@@ -17,6 +21,8 @@ function Router() {
       <Route path="/register" component={AuthPage}/>
       <Route path="/dashboard" component={Dashboard}/>
       <Route path="/dashboard/new" component={NewOrder}/>
+      <Route path="/dashboard/settings" component={Settings}/>
+      <Route path="/dashboard/order/:id" component={OrderDetails}/>
       <Route component={NotFound} />
     </Switch>
   );
@@ -28,6 +34,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <WhatsAppButton />
       </TooltipProvider>
     </QueryClientProvider>
   );

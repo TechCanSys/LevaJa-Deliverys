@@ -85,13 +85,14 @@ export default function Dashboard() {
         </div>
 
         <nav className="flex-1 px-4 space-y-2">
-          <Button variant="secondary" className="w-full justify-start font-medium bg-primary/10 text-primary hover:bg-primary/20">
+          <Button variant="secondary" className="w-full justify-start font-medium bg-primary/10 text-primary hover:bg-primary/20" onClick={() => setLocation('/dashboard/new')}>
             <Plus className="mr-2 h-4 w-4" /> Novo Pedido
           </Button>
           <Button variant="ghost" className="w-full justify-start font-medium" onClick={() => setLocation('/dashboard')}>
             <History className="mr-2 h-4 w-4 text-muted-foreground" /> Histórico
           </Button>
-          <Button variant="ghost" className="w-full justify-start font-medium">
+          {/* Settings Tab / Configurações */}
+          <Button variant="ghost" className="w-full justify-start font-medium" onClick={() => setLocation('/dashboard/settings')}>
             <Settings className="mr-2 h-4 w-4 text-muted-foreground" /> Configurações
           </Button>
         </nav>
@@ -186,7 +187,7 @@ export default function Dashboard() {
                   
                   <div className="flex items-center justify-between sm:flex-col sm:items-end gap-2 ml-14 sm:ml-0 border-t sm:border-t-0 pt-4 sm:pt-0 mt-2 sm:mt-0">
                     <span className="font-bold text-lg">{order.total}</span>
-                    <Button variant="ghost" size="sm" className="text-primary -mr-2">
+                    <Button variant="ghost" size="sm" className="text-primary -mr-2" onClick={() => setLocation(`/dashboard/order/${order.id}`)}>
                       Detalhes <ChevronRight className="w-4 h-4 ml-1" />
                     </Button>
                   </div>

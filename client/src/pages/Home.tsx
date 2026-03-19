@@ -226,7 +226,7 @@ export default function Home() {
               <ul className="space-y-2 text-muted/80">
                 <li className="flex items-center gap-2"><MapPin className="w-4 h-4" /> Centro de Distribuição</li>
                 <li>suporte@levaja.co.mz</li>
-                <li>+258 80 000 0000</li>
+                <li>+258 87 147 1171</li>
               </ul>
             </div>
           </div>
