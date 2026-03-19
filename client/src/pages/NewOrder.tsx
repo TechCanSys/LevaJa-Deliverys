@@ -189,7 +189,9 @@ export default function NewOrder() {
           <Button variant="ghost" size="icon" onClick={() => step === 1 ? setLocation('/dashboard') : setStep(1)}>
             <ArrowLeft className="w-5 h-5" />
           </Button>
-          <span className="font-display font-bold text-lg">Novo Pedido de Entrega</span>
+          <Link href="/">
+            <span className="font-display font-bold text-lg cursor-pointer hover:opacity-80">LevaJa</span>
+          </Link>
           <div className="w-10"></div> {/* Spacer */}
         </div>
       </header>

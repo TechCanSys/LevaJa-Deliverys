@@ -84,7 +84,7 @@ export default function OrderDetails() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // Find the order or mock one if not found
-  const order = MOCK_ORDERS.find(o => o.id === id) || {
+  const initialOrder = MOCK_ORDERS.find(o => o.id === id) || {
     id: id || "LJ-0000",
     date: "Hoje, 10:00",
     status: "Pendente",
@@ -100,16 +100,24 @@ export default function OrderDetails() {
     productValue: "---"
   };
 
+  const [order, setOrder] = useState(initialOrder);
+
+  const handleMarkAsReceived = () => {
+    setOrder({ ...order, status: "Entregue" });
+  };
+
   return (
     <div className="min-h-screen bg-muted/20 flex flex-col md:flex-row">
       {/* Mobile Header */}
       <div className="md:hidden flex items-center justify-between p-4 bg-card border-b sticky top-0 z-20">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <Package className="h-5 w-5 text-white" />
+        <Link href="/">
+          <div className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <Package className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-display font-bold text-xl tracking-tight text-foreground">LevaJa</span>
           </div>
-          <span className="font-display font-bold text-xl tracking-tight text-foreground">LevaJa</span>
-        </div>
+        </Link>
         <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2">
           <Menu className="w-6 h-6" />
         </button>
@@ -120,12 +128,14 @@ export default function OrderDetails() {
         fixed md:sticky top-0 left-0 z-30 h-screen w-64 bg-card border-r flex flex-col transition-transform duration-300
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
-        <div className="p-6 hidden md:flex items-center gap-2 mb-6">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <Package className="h-5 w-5 text-white" />
+        <Link href="/">
+          <div className="p-6 hidden md:flex items-center gap-2 mb-6 cursor-pointer hover:opacity-80 transition-opacity">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <Package className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-display font-bold text-xl tracking-tight text-foreground">LevaJa</span>
           </div>
-          <span className="font-display font-bold text-xl tracking-tight text-foreground" onClick={() => setLocation('/')}>LevaJa</span>
-        </div>
+        </Link>
 
         <div className="px-4 py-6 md:py-0 border-b md:border-b-0 mb-4">
           <div className="flex items-center gap-3">
@@ -152,7 +162,11 @@ export default function OrderDetails() {
         </nav>
 
         <div className="p-4 border-t mt-auto">
-          <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50" onClick={() => setLocation('/')}>
+          <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50" onClick={() => {
+            if(window.confirm('Tem certeza que deseja sair?')) {
+              setLocation('/');
+            }
+          }}>
             <LogOut className="mr-2 h-4 w-4" /> Sair
           </Button>
         </div>
@@ -242,6 +256,16 @@ export default function OrderDetails() {
           {/* Sidebar Info */}
           <div className="space-y-6">
             
+            {order.status === 'Em Trânsito' && (
+              <div className="bg-primary/5 border border-primary/20 rounded-3xl p-6 shadow-sm">
+                <h3 className="font-bold text-lg mb-2 text-primary">Recebeu sua encomenda?</h3>
+                <p className="text-sm text-muted-foreground mb-4">Confirme o recebimento para finalizarmos o pedido e liberar o estafeta.</p>
+                <Button className="w-full font-bold shadow-md bg-green-600 hover:bg-green-700 h-12" onClick={handleMarkAsReceived}>
+                  <CheckCircle2 className="w-5 h-5 mr-2" /> Confirmar Recebimento
+                </Button>
+              </div>
+            )}
+
             {/* Receiver */}
             <div className="bg-card border rounded-3xl p-6 shadow-sm">
               <h3 className="font-bold text-base mb-4 flex items-center gap-2 text-muted-foreground">

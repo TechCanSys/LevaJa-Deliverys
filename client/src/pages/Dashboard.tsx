@@ -48,16 +48,23 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-muted/20 flex flex-col md:flex-row">
       {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between p-4 bg-card border-b sticky top-0 z-20">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <Package className="h-5 w-5 text-white" />
+          <div className="md:hidden flex items-center justify-between p-4 bg-card border-b sticky top-0 z-20">
+        <Link href="/">
+          <div className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <Package className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-display font-bold text-xl tracking-tight text-foreground">LevaJa</span>
           </div>
-          <span className="font-display font-bold text-xl tracking-tight text-foreground">LevaJa</span>
+        </Link>
+        <div className="flex items-center gap-2">
+           <Button variant="ghost" size="icon" onClick={() => setLocation('/')} className="text-red-600 hover:text-red-700 hover:bg-red-50" title="Sair">
+             <LogOut className="h-5 w-5" />
+           </Button>
+           <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2">
+             <Menu className="w-6 h-6" />
+           </button>
         </div>
-        <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2">
-          <Menu className="w-6 h-6" />
-        </button>
       </div>
 
       {/* Sidebar */}
@@ -65,12 +72,14 @@ export default function Dashboard() {
         fixed md:sticky top-0 left-0 z-30 h-screen w-64 bg-card border-r flex flex-col transition-transform duration-300
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
-        <div className="p-6 hidden md:flex items-center gap-2 mb-6">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <Package className="h-5 w-5 text-white" />
+        <Link href="/">
+          <div className="p-6 hidden md:flex items-center gap-2 mb-6 cursor-pointer hover:opacity-80 transition-opacity">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <Package className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-display font-bold text-xl tracking-tight text-foreground">LevaJa</span>
           </div>
-          <span className="font-display font-bold text-xl tracking-tight text-foreground">LevaJa</span>
-        </div>
+        </Link>
 
         <div className="px-4 py-6 md:py-0 border-b md:border-b-0 mb-4">
           <div className="flex items-center gap-3">
@@ -98,7 +107,11 @@ export default function Dashboard() {
         </nav>
 
         <div className="p-4 border-t mt-auto">
-          <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50" onClick={() => setLocation('/')}>
+          <Button variant="ghost" className="w-full justify-start text-red-600 hover:text-red-700 hover:bg-red-50" onClick={() => {
+            if(window.confirm('Tem certeza que deseja sair?')) {
+              setLocation('/');
+            }
+          }}>
             <LogOut className="mr-2 h-4 w-4" /> Sair
           </Button>
         </div>
